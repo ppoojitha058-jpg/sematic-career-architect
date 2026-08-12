@@ -1,0 +1,31 @@
+# Build outputs
+target/
+frontend/dist/
+frontend/node_modules/
+
+# Version control
+.git/
+.gitignore
+
+# IDE files
+.vscode/
+*.iml
+.idea/
+
+# Docker files (avoid recursive copy)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Environment file (secrets are passed via docker-compose)
+.env
+
+# GitHub workflows
+.github/
+
+# Python scripts (not needed in container)
+*.py
+
+# Test data files
+login.json
+signup.json

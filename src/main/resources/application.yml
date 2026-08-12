@@ -1,0 +1,8 @@
+spring:
+  config:
+    import: optional:application.properties
+
+# Gemini integration via environment variables only.
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model-name: ${GEMINI_MODEL_NAME:gemini-2.5-flash}

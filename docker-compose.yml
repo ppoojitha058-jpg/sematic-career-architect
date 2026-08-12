@@ -1,0 +1,88 @@
+# ============================================
+# Semantic Career Architect - Docker Compose
+# ============================================
+# Run: docker compose up --build -d
+# View logs: docker compose logs -f backend
+# Stop: docker compose down
+# ============================================
+
+services:
+  # --- Spring Boot Backend + React Frontend ---
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: career-architect-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      # PostgreSQL
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/career_architect_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=admin
+      # MongoDB
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo:27017/career_architect_db
+      # Gemini AI
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL_NAME=gemini-2.5-flash
+      # JWT
+      - JWT_SECRET=${JWT_SECRET:-sC4rE3rArCh1t3cT-S3cur3-JWT-K3y-P00j1tha-2026-XyZ9}
+      - JWT_EXPIRATION_MS=86400000
+      # Adzuna Job Search API
+      - ADZUNA_APP_ID=${ADZUNA_APP_ID:-aa3fa5c2}
+      - ADZUNA_APP_KEY=${ADZUNA_APP_KEY:-d0c19a512dd0c46cea0f4c5209b52f65}
+    depends_on:
+      - postgres
+      - mongo
+    restart: unless-stopped
+    networks:
+      - career-net
+
+  # --- PostgreSQL Database ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: career-architect-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=career_architect_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=admin
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d career_architect_db"]
+      interval: 15s
+      timeout: 30s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - career-net
+
+  # --- MongoDB Database ---
+  mongo:
+    image: mongo:7.0
+    container_name: career-architect-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' || exit 1"]
+      interval: 15s
+      timeout: 30s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - career-net
+
+volumes:
+  postgres-data:
+  mongo-data:
+
+networks:
+  career-net:
+    driver: bridge
