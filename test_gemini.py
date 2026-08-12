@@ -2,7 +2,7 @@ import urllib.request
 import json
 import os
 
-api_key = "AIzaSyCR85WMMW-m_JEHP6kt7lnT7gXXBzOaJ0U"
+api_key = "CR8XXBzOaJ0U"
 url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
 
 headers = {'Content-Type': 'application/json'}
