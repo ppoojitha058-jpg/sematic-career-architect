@@ -26,14 +26,14 @@ gemini:
 
 # JWT Configuration
 jwt:
-  secret: ${JWT_SECRET:defaultSecretKeyThatIsAtLeast32BytesLongForHS256}
+  secret: ${JWT_SECRET:defaultSecretKeyThaBytesLongForHS256}
   expiration-ms: ${JWT_EXPIRATION_MS:86400000}
 
 # Adzuna Job Search API
 adzuna:
   app:
-    id: ${ADZUNA_APP_ID:aa3fa5c2}
-    key: ${ADZUNA_APP_KEY:d0c19a512dd0c46cea0f4c5209b52f65}
+    id: ${ADZUNA_APP_ID:ac2}
+    key: ${ADZUNA_APP_KEY:d0c199b52f65}
 
 # Logging
 logging:
