@@ -30,8 +30,8 @@ services:
       - JWT_SECRET=${JWT_SECRET:-sC4rE3rArCh1t3cT-S3cur3-JWT-K3y-P00j1tha-2026-XyZ9}
       - JWT_EXPIRATION_MS=86400000
       # Adzuna Job Search API
-      - ADZUNA_APP_ID=${ADZUNA_APP_ID:-aa3fa5c2}
-      - ADZUNA_APP_KEY=${ADZUNA_APP_KEY:-d0c19a512dd0c46cea0f4c5209b52f65}
+      - ADZUNA_APP_ID=${ADZUNA_APP_ID:-aa5c2}
+      - ADZUNA_APP_KEY=${ADZUNA_APP_KEY:-d65}
     depends_on:
       - postgres
       - mongo
